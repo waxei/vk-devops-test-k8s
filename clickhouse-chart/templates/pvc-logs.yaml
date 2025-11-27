@@ -1,0 +1,21 @@
+{{- if .Values.storage.logs.enabled }}
+{{/*
+PersistentVolumeClaim для логов ClickHouse
+*/}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "clickhouse-chart.fullname" . }}-logs
+  labels:
+    {{- include "clickhouse-chart.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  {{- if .Values.storage.logs.storageClass }}
+  storageClassName: {{ .Values.storage.logs.storageClass }}
+  {{- end }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.logs.size }}
+{{- end }}
+

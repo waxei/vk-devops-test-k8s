@@ -1,0 +1,24 @@
+{{/*
+Headless Service для StatefulSet
+*/}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "clickhouse-chart.fullname" . }}-headless
+  labels:
+    {{- include "clickhouse-chart.labels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  ports:
+    - port: {{ .Values.service.httpPort }}
+      targetPort: http
+      protocol: TCP
+      name: http
+    - port: {{ .Values.service.nativePort }}
+      targetPort: native
+      protocol: TCP
+      name: native
+  selector:
+    {{- include "clickhouse-chart.selectorLabels" . | nindent 4 }}
+

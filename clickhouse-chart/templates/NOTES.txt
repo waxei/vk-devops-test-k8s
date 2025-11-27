@@ -1,0 +1,20 @@
+ClickHouse ({{ .Release.Name }}) развернут!
+
+1. ВНУТРИ КЛАСТЕРА (DNS):
+   Сервис доступен по адресу:
+   {{ include "clickhouse-chart.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local
+
+2. ЛОКАЛЬНОЕ ПОДКЛЮЧЕНИЕ (Port-Forward):
+   Выполните команду:
+     kubectl port-forward svc/{{ include "clickhouse-chart.fullname" . }} {{ .Values.service.httpPort }}:{{ .Values.service.httpPort }} -n {{ .Release.Namespace }}
+
+   После этого база доступна по адресу:
+     HTTP: http://localhost:{{ .Values.service.httpPort }}
+
+3. ПРОВЕРКА ДОСТУПА:
+   
+   # Проверка версии (без пароля или user default)
+   curl "http://localhost:{{ .Values.service.httpPort }}/?query=SELECT%20version()"
+
+   # Пример подключения пользователем из values.yaml
+   echo 'SELECT 1' | curl -u admin:<YOUR_PASSWORD> "http://localhost:{{ .Values.service.httpPort }}/"

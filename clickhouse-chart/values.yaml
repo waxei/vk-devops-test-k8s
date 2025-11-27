@@ -1,0 +1,100 @@
+# Default values for clickhouse-chart.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+replicaCount: 1
+
+image:
+  repository: clickhouse/clickhouse-server
+  pullPolicy: IfNotPresent
+  tag: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  httpPort: 8123
+  nativePort: 9000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+resources: {}
+
+livenessProbe:
+  httpGet:
+    path: /ping
+    port: http
+  initialDelaySeconds: 30
+  periodSeconds: 10
+readinessProbe:
+  httpGet:
+    path: /ping
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 5
+
+volumes: []
+volumeMounts: []
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+updateStrategy:
+  type: RollingUpdate
+  partition: 0
+
+restartPolicy: Always
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+# ПОЛЬЗОВАТЕЛИ ДЛЯ ТЕСТОВОГО ЗАДАНИЯ 
+# РЕАЛЬНЫЕ ДАННЫЕ БЫ БРАЛИ С HASHICORP VAULT
+# ИЛИ ДРУГОГО НОРМАЛЬНОГО МЕТОДА ПЕРЕДАЧИ СЕКРЕТОВ
+users:
+  - name: default
+    password: ""
+  - name: admin
+    password: "admin123"
+  - name: readonly
+    password: "readonly123"
+
+storage:
+  size: 10Gi
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  logs:
+    enabled: false
+    size: 5Gi
+    storageClass: ""
+
+clickhouse:
+  dataPath: /var/lib/clickhouse
+  logPath: /var/log/clickhouse-server

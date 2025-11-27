@@ -1,0 +1,27 @@
+{{/*
+Тест подключения к ClickHouse
+*/}}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "clickhouse-chart.fullname" . }}-test-connection"
+  labels:
+    {{- include "clickhouse-chart.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  containers:
+    - name: test-clickhouse
+      image: curlimages/curl:latest
+      command: ['sh', '-c']
+      args:
+        - |
+          echo "Testing ClickHouse StatefulSet connection..."
+          echo "Checking headless service..."
+          curl -f http://{{ include "clickhouse-chart.fullname" . }}-headless:{{ .Values.service.httpPort }}/ping || exit 1
+          echo "Checking regular service..."
+          curl -f http://{{ include "clickhouse-chart.fullname" . }}:{{ .Values.service.httpPort }}/ping || exit 1
+          echo "ClickHouse StatefulSet is ready!"
+  restartPolicy: Never
