@@ -34,6 +34,12 @@ Chart разворачивает ClickHouse в виде StatefulSet с подд�
 helm install clickhouse ./clickhouse-chart
 ```
 
+### Установка с выбором версии клика
+
+```bash
+helm install clickhouse ./clickhouse-chart --set image.tag={version eg 25.11}
+```
+
 ### Обновление
 
 ```bash
