@@ -40,6 +40,23 @@ helm install clickhouse ./clickhouse-chart
 helm install clickhouse ./clickhouse-chart --set image.tag={version eg 25.11}
 ```
 
+### Установка с указанием пользователей и паролей
+
+```bash
+helm install clickhouse ./clickhouse-chart \
+  --set users[0].name=admin --set users[0].password=secret123 \
+  --set users[1].name=readonly --set users[1].password=readonly456
+```
+
+Или через файл `values.yaml` (см. секцию "Настройка").
+
+## Тестовые пользователи
+
+По умолчанию создаются:
+- `default` — без пароля, с правами управления доступом
+- `admin` — пароль `admin123`
+- `readonly` — пароль `readonly123`
+
 ### Обновление
 
 ```bash
@@ -77,11 +94,6 @@ kubectl port-forward svc/clickhouse-chart 8123:8123
 curl http://localhost:8123
 ```
 
-## Тестовые пользователи
 
-По умолчанию создаются:
-- `default` — без пароля, с правами управления доступом
-- `admin` — пароль `admin123`
-- `readonly` — пароль `readonly123`
 
 
