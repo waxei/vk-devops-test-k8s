@@ -44,8 +44,8 @@ helm install clickhouse ./clickhouse-chart --set image.tag={version eg 25.11}
 
 ```bash
 helm install clickhouse ./clickhouse-chart \
-  --set users[0].name=admin --set users[0].password=secret123 \
-  --set users[1].name=readonly --set users[1].password=readonly456
+  --set users[0].name=admin --set users[0].password=admin123 \
+  --set users[1].name=readonly --set users[1].password=readonly123
 ```
 
 Или через файл `values.yaml` (см. секцию "Настройка").
